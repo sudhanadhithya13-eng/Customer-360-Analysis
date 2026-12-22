@@ -108,7 +108,7 @@ The Streamlit dashboard includes four main sections:
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sudhanadhithya13-eng/Customer-360-Analysis.git
 cd Customer_360_Analysis
 ```
 
