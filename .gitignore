@@ -1,4 +1,8 @@
+# Ignore intermediate processed datasets
+data/processed/*.csv
 
+# Allow dashboard dataset
+!data/processed/customer_segments.csv
 # Python virtual environment
 venv/
 .venv/
@@ -17,7 +21,6 @@ __pycache__/
 
 # Dataset files
 data/olist/
-data/processed/*.csv
 
 # Temporary files
 *.log
