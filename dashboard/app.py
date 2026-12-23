@@ -3,6 +3,12 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from pathlib import Path
+import sys
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 # ==========================================
 # 1. PAGE CONFIGURATION
@@ -53,8 +59,6 @@ h1, h2, h3 {
 # ==========================================
 # 3. LOAD CUSTOMER DATA
 # ==========================================
-
-BASE_DIR = Path(__file__).resolve().parents[1]
 
 DATA_PATH = (
     BASE_DIR
@@ -117,7 +121,8 @@ page = st.sidebar.radio(
         "Overview",
         "Customer Segmentation",
         "Customer Explorer",
-        "Business Insights"
+        "Business Insights",
+        "AI Assistant"
     ]
 )
 
@@ -571,7 +576,79 @@ elif page == "Business Insights":
         """)
 
 # ==========================================
-# 9. FOOTER
+# 9. AI ASSISTANT PAGE
+# ==========================================
+
+elif page == "AI Assistant":
+
+    from src.ai_assistant import ask_ai
+
+    st.title("🤖 Customer 360 Smart Assistant")
+
+    st.caption(
+        "Ask questions and receive free, data-driven business insights "
+        "using Python and Pandas."
+    )
+
+    st.divider()
+
+    if filtered_df.empty:
+        st.warning("Please select at least one customer segment.")
+
+    else:
+        if "chat_history" not in st.session_state:
+            st.session_state.chat_history = []
+
+        if st.button("Clear Chat", key="clear_ai_chat_button"):
+            st.session_state.chat_history = []
+            st.rerun()
+
+        st.markdown("**You can ask questions like:**")
+        st.markdown(
+            "- How many customers are in each segment?\n"
+            "- Which segment generates the highest revenue?\n"
+            "- What is the average customer spending?\n"
+            "- Who are the high-value customers?\n"
+            "- What strategies can improve customer retention?\n"
+            "- Give me an overall business summary."
+        )
+
+        st.divider()
+
+        for message in st.session_state.chat_history:
+            with st.chat_message(message["role"]):
+                st.markdown(message["content"])
+
+        question = st.chat_input(
+            "Ask about your customer data...",
+            key="customer_360_ai_chat_input"
+        )
+
+        if question:
+            st.session_state.chat_history.append({
+                "role": "user",
+                "content": question
+            })
+
+            with st.chat_message("user"):
+                st.markdown(question)
+
+            with st.chat_message("assistant"):
+                with st.spinner("Analysing your customer data..."):
+                    try:
+                        answer = ask_ai(question, filtered_df)
+                        st.markdown(answer)
+
+                        st.session_state.chat_history.append({
+                            "role": "assistant",
+                            "content": answer
+                        })
+
+                    except Exception as error:
+                        st.error(f"Unable to analyse customer data: {error}")
+
+# ==========================================
+# 10. FOOTER
 # ==========================================
 
 st.divider()
