@@ -1,0 +1,7 @@
+Model,Prediction_Window_Days,Algorithm,Features,Test_Customers,Repeat_Customers,Repeat_Rate_Percent,Accuracy,Precision,Recall,F1_Score,ROC_AUC,Average_Precision,Top_10_Capture_Percent,Top_10_Lift
+90-Day RF Baseline,90,Random Forest,7,110081,844,0.767,0.986,0.0348,0.0308,0.0327,0.5525,0.0113,15.28,1.53
+90-Day RF Review V2,90,Random Forest,11,110081,844,0.767,0.9878,0.0354,0.0225,0.0275,0.5361,0.0109,14.34,1.43
+180-Day RF Baseline,180,Random Forest,7,93774,1252,1.335,0.9711,0.0405,0.0511,0.0452,0.5543,0.021,16.13,1.61
+180-Day RF Review V2,180,Random Forest,11,93774,1252,1.335,0.9797,0.0523,0.0304,0.0384,0.5458,0.0204,15.65,1.57
+180-Day XGBoost,180,XGBoost,7,93774,1252,1.335,0.9749,0.0394,0.0375,0.0384,0.556,0.0205,15.73,1.57
+180-Day RF Tuned,180,Tuned Random Forest,7,93774,1252,1.335,0.9731,0.0419,0.0463,0.044,0.5448,0.0203,16.37,1.64
