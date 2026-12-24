@@ -1,0 +1,25 @@
+﻿PAYMENT POLICY
+
+1. Accepted Payment Methods
+Customers can pay using credit cards, debit cards, UPI, and supported online payment methods.
+
+2. Payment Confirmation
+An order is confirmed only after successful payment authorization.
+
+3. Failed Payments
+If payment fails but money is deducted, customers should wait 5-7 business days for an automatic reversal.
+
+4. Duplicate Payments
+If a customer is charged twice for the same order, they should contact support with transaction details.
+
+5. Payment Security
+Customers should never share their passwords, OTPs, CVV numbers, or complete card details with customer support.
+
+6. Payment Refunds
+Approved refunds are returned to the original payment method.
+
+7. Payment Support
+Customers should provide their Order ID and transaction reference when reporting payment problems.
+
+IMPORTANT:
+These are sample policies created for this project, not real company policies.

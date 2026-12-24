@@ -1,0 +1,29 @@
+﻿COMPANY REFUND POLICY
+
+1. Refund Eligibility
+Customers can request a refund within 7 days of receiving their order.
+
+2. Product Condition
+Products must be unused and returned in their original packaging.
+
+3. Refund Processing Time
+Approved refunds will be processed within 5-7 business days.
+
+4. Non-Refundable Products
+Digital products, gift cards, and personalized items are non-refundable.
+
+5. Damaged Products
+If a customer receives a damaged or defective product, they should contact customer support with photos of the damage.
+
+6. Refund Request Information
+Customers should provide:
+- Order ID
+- Product name
+- Purchase date
+- Reason for refund
+
+7. Refund Method
+Approved refunds will be sent to the original payment method.
+
+IMPORTANT:
+These are sample policies created for this project, not real company policies.
